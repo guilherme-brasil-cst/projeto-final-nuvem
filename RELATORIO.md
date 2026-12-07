@@ -17,6 +17,8 @@ Computação em Nuvem
 | Health check | http://52.5.106.168:8000/health → `{"status":"ok","database":"connected"}` |
 | Pipeline (4 jobs verdes) | Aba **Actions** → *CI/CD - EC2 e RDS*, execuções #1 (push) e #2 (novo deploy manual) |
 | Prints / evidências | Pasta [Prints/](Prints/README.md) |
+| Validação das evidências | VALIDACAO_E_EVIDENCIAS.md |
+| Roteiro da apresentação e encerramento | APRESENTACAO.md |
 
 O código-fonte e o workflow `.github/workflows/ci.yml` do template do professor não foram alterados. Foram acrescentados apenas este relatório e a pasta de prints.
 
@@ -110,3 +112,11 @@ O trabalho usa os créditos do AWS Academy Learner Lab. Após a avaliação e a 
 - **IP fixo:** como o Learner Lab desliga as instâncias ao fim da sessão, foi associado um IP elástico. Assim `EC2_HOST` e `EC2_SSH_KNOWN_HOSTS` continuam válidos entre sessões.
 - **Credenciais temporárias:** os três secrets AWS do Learner Lab expiram com a sessão. Antes de uma nova execução, eles devem ser atualizados em conjunto.
 - **Template:** o repositório do professor não estava marcado como *template repository*. O conteúdo foi copiado sem alterações para um repositório próprio, com a branch `main`.
+
+## 9. Integrantes e distribuição das tarefas
+
+| Integrante | Responsabilidades |
+|---|---|
+| Guilherme Brasil | Infraestrutura AWS (ECR, EC2, RDS e Security Groups), ambiente DES, execução do pipeline, prova de persistência e prints |
+| Gabriel Rodrigues | Validação das evidências contra o checklist e análise dos logs do pipeline (VALIDACAO_E_EVIDENCIAS.md); revisão do PR de apresentação |
+| Gabriel Gonçalves | Roteiro da apresentação, checklist de encerramento e distribuição de tarefas (APRESENTACAO.md); revisão do PR de validação |
