@@ -1,5 +1,9 @@
 # Projeto final de Computação em Nuvem — EC2 + RDS
 
+**Integrantes do grupo:** Guilherme Brasil, Gabriel Rodrigues e Gabriel Gonçalves
+
+**Entrega do grupo:** [RELATORIO.md](RELATORIO.md) · [Prints](Prints/README.md) · [VALIDACAO_E_EVIDENCIAS.md](VALIDACAO_E_EVIDENCIAS.md) · [APRESENTACAO.md](APRESENTACAO.md)
+
 Aplicação de lista de tarefas em FastAPI, com interface web e dados persistidos no PostgreSQL. O objetivo é implantar e validar a infraestrutura na AWS, **sem escrever código ou editar o workflow**. O ECR armazena a imagem Docker testada. O Amazon RDS é o único banco de produção; o PostgreSQL do Compose serve apenas à CI e ao teste local.
 
 ## 1. Arquitetura
