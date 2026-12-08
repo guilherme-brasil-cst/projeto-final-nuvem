@@ -17,10 +17,10 @@ Computação em Nuvem
 | Health check | http://52.5.106.168:8000/health → `{"status":"ok","database":"connected"}` |
 | Pipeline (4 jobs verdes) | Aba **Actions** → *CI/CD - EC2 e RDS*, execuções #1 (push) e #2 (novo deploy manual) |
 | Prints / evidências | Pasta [Prints/](Prints/README.md) |
-| Validação das evidências | VALIDACAO_E_EVIDENCIAS.md |
-| Roteiro da apresentação e encerramento | APRESENTACAO.md |
+| Validação das evidências | [VALIDACAO_E_EVIDENCIAS.md](VALIDACAO_E_EVIDENCIAS.md) |
+| Roteiro da apresentação e encerramento | [APRESENTACAO.md](APRESENTACAO.md) |
 
-O código-fonte e o workflow `.github/workflows/ci.yml` do template do professor não foram alterados. Foram acrescentados apenas este relatório e a pasta de prints.
+O código-fonte e o workflow `.github/workflows/ci.yml` do template do professor não foram alterados. Foram acrescentados apenas documentação (este relatório, `VALIDACAO_E_EVIDENCIAS.md`, `APRESENTACAO.md` e os integrantes no início do `README.md`) e a pasta de prints.
 
 ## 2. Arquitetura
 
