@@ -76,6 +76,7 @@ O `EC2_SSH_KNOWN_HOSTS` foi montado com a chave ed25519 do servidor lida pela AP
 
 - **Execução #1** (push na `main`): quatro jobs verdes na primeira tentativa (1m49s).
 - **Execução #2** (*Run workflow* na `main`, sem alterar o código): quatro jobs verdes (1m40s). Essa execução foi o novo deploy usado na prova de persistência.
+- **Execução #7** (merge do PR #2): os jobs 01 e 02 passaram, mas o job 03 falhou com `The security token included in the request is invalid`, porque as credenciais temporárias do Learner Lab daquela sessão já tinham expirado. Não é erro de código nem de infraestrutura: basta atualizar os três secrets AWS do ambiente DES e reexecutar (ver seção 8). Os commits seguintes, apenas de documentação, usaram `[skip ci]` para não repetir a falha.
 
 ## 6. Validação e persistência
 
