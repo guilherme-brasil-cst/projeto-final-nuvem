@@ -1,24 +1,21 @@
 # Apresentação e encerramento
 
-## Roteiro da apresentação (3 a 5 minutos)
+## Roteiro (3 a 5 minutos)
 
-1. **0:00–0:45 · Arquitetura.** Apresente o fluxo **GitHub Actions → ECR → EC2 → RDS**. O Actions testa a aplicação FastAPI e a imagem Docker com PostgreSQL de CI, publica a imagem aprovada no ECR privado com a tag do commit e faz o deploy por SSH na EC2 `nuvem-app`. O container atende na porta 8000 e usa o PostgreSQL privado do RDS `nuvem-db` por TLS.
-2. **0:45–1:25 · Security Groups e DES.** Mostre nos [prints 02 e 03](Prints/README.md) que TCP 8000 e SSH 22 na EC2 têm origens restritas. Durante o deploy, o pipeline libera temporariamente SSH para o IP /32 do runner e revoga a regra ao final. A entrada 5432 no RDS aceita somente o Security Group da EC2. Apresente apenas os nomes da configuração de `DES`:
+1. Arquitetura (até 0:45): mostrar o fluxo GitHub Actions -> ECR -> EC2 -> RDS. O Actions testa a aplicação e a imagem com um PostgreSQL de CI, publica no ECR com a tag do commit e faz o deploy por SSH na EC2 `nuvem-app`. O container roda na porta 8000 e usa o banco do RDS `nuvem-db` por TLS.
+2. Security groups e DES (até 1:25): mostrar nos [prints 02 e 03](Prints/README.md) que as portas 8000 e 22 da EC2 só aceitam IPs autorizados e que a 5432 do RDS só aceita o SG da EC2. Comentar que o pipeline abre a 22 para o IP do runner e fecha no final. Mostrar só os nomes dos 6 secrets e das 8 variables do DES.
+3. Pipeline (até 2:00): abrir a [execução #1](https://github.com/guilherme-brasil-cst/projeto-final-nuvem/actions/runs/46446040605) e mostrar os quatro jobs verdes.
+4. Aplicação (até 2:35): de um IP liberado, abrir `http://<IP-da-EC2>:8000/` e mostrar "Banco conectado", depois o `/health`. Se o Lab estiver desligado, usar o print 12.
+5. Persistência (até 4:00): mostrar a tarefa "Teste de persistência - Grupo 01" e o `docker ps` com o container `0e726bbc2633`. Depois mostrar o novo deploy da [execução #2](https://github.com/guilherme-brasil-cst/projeto-final-nuvem/actions/runs/46447072855), o container novo `dbf214ebda41` e a tarefa ainda lá (prints 14 a 17).
 
-   - **6 secrets** — `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN`, `EC2_SSH_PRIVATE_KEY`, `EC2_SSH_KNOWN_HOSTS`, `DB_PASSWORD`.
-   - **8 variables** — `AWS_REGION`, `ECR_REPOSITORY`, `EC2_HOST`, `EC2_USER`, `EC2_SG_ID`, `DB_HOST`, `DB_NAME`, `DB_USER`.
+## Checklist de encerramento (só depois da autorização do professor)
 
-3. **1:25–2:00 · Pipeline.** Abra a [execução #1 no GitHub Actions](https://github.com/guilherme-brasil-cst/projeto-final-nuvem/actions/runs/46446040605) e mostre os quatro jobs verdes em ordem: Qualidade e testes, Build e teste com PostgreSQL, Publicar imagem no Amazon ECR e Deploy na EC2 e conexão com RDS.
-4. **2:00–2:35 · Aplicação.** De um IP autorizado, abra a lista de tarefas no navegador em `http://<IP-da-EC2>:8000/` e mostre o indicador “Banco conectado”. Abra `/health` e destaque a resposta `{"status":"ok","database":"connected"}`. Use o print 12 se o ambiente estiver indisponível.
-5. **2:35–4:00 · Persistência.** Mostre a criação da tarefa “Teste de persistência - Grupo 01” e o `docker ps` com o container `0e726bbc2633`. Passe para o novo deploy já registrado na [execução #2](https://github.com/guilherme-brasil-cst/projeto-final-nuvem/actions/runs/46447072855). Compare com o `docker ps` posterior, que mostra `dbf214ebda41`, e com a tela atualizada, que mantém a mesma tarefa. Os [prints 14 a 17](Prints/README.md) registram a sequência. A troca do container com a manutenção da tarefa demonstra a persistência no RDS.
-
-## Checklist de encerramento (após autorização do professor)
-
-- [ ] **Preparar o encerramento.** Abra o console pelo Learner Lab, selecione a região do projeto (`us-east-1`) e confirme os nomes dos recursos. Antes de terminar a EC2, use a sessão administrativa no AWS Systems Manager para retirar de `~ubuntu/.ssh/authorized_keys` apenas a chave pública dedicada ao deploy do GitHub Actions.
-- [ ] **Terminar a EC2 e liberar o IP elástico.** Em **EC2 → Instances**, selecione `nuvem-app` e use **Instance state → Terminate instance**. Aguarde o estado **Terminated**. Em **EC2 → Elastic IP addresses**, selecione o IP elástico do projeto, desassocie-o se ainda estiver associado e use **Actions → Release Elastic IP addresses**.
-- [ ] **Excluir o RDS.** Em **RDS → Databases**, selecione `nuvem-db`. Se houver proteção contra exclusão, desabilite-a em **Modify**. Use **Actions → Delete**, desmarque **Create final snapshot**, confirme a exclusão dos dados fictícios e aguarde o banco desaparecer da lista.
-- [ ] **Excluir o ECR e suas imagens.** Em **Amazon ECR → Private registry → Repositories**, selecione `projeto-final-nuvem`, escolha **Delete** e confirme a exclusão do repositório com todas as imagens.
-- [ ] **Excluir os Security Groups.** Em **EC2 → Security Groups**, exclua primeiro `nuvem-db` e depois `nuvem-app` em **Actions → Delete security groups**. Se houver dependência, aguarde a remoção das interfaces da EC2 e do RDS e confira as associações antes de tentar de novo.
-- [ ] **Excluir o par de chaves.** Em **EC2 → Key Pairs**, selecione `nuvem-app` e use **Actions → Delete**. Esse é o par da instância. A chave dedicada ao deploy é removida separadamente.
-- [ ] **Remover credenciais do deploy.** No GitHub, abra **Settings → Environments → DES** e exclua os seis secrets listados acima, incluindo `EC2_SSH_PRIVATE_KEY`. Elimine as cópias locais da chave dedicada ao deploy.
-- [ ] **Confirmar o fim das cobranças.** Confira no console se sobraram recursos do projeto, especialmente volumes EBS, backups ou snapshots do RDS, IPs elásticos e imagens no ECR. Revise o painel de orçamento do Learner Lab e confirme que nenhum recurso do projeto continua gerando cobrança.
+- [ ] Abrir o console pelo Learner Lab na região `us-east-1` e conferir os nomes dos recursos.
+- [ ] Antes de terminar a EC2, tirar a chave de deploy do `~ubuntu/.ssh/authorized_keys`.
+- [ ] Terminar a EC2 `nuvem-app` e liberar o IP elástico.
+- [ ] Excluir o RDS `nuvem-db` sem snapshot final.
+- [ ] Excluir o repositório ECR `projeto-final-nuvem` com as imagens.
+- [ ] Excluir os security groups `nuvem-db` e depois `nuvem-app`.
+- [ ] Excluir o par de chaves `nuvem-app`.
+- [ ] Apagar os 6 secrets do ambiente DES no GitHub e as cópias locais da chave de deploy.
+- [ ] Conferir se não sobrou nada cobrando (volumes, snapshots, IPs elásticos) e olhar o orçamento do Lab.
